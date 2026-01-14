@@ -1,13 +1,445 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-gray-100 bg-black antialiased;
+  }
+  
+  ::selection {
+    @apply bg-amber-500/30 text-white;
+  }
+  
+  input, select, textarea {
+    @apply bg-transparent;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer components {
+  .glass-morphism {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .gold-gradient {
+    @apply bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500;
+  }
+  
+  .btn-luxury {
+    @apply relative overflow-hidden bg-gradient-to-r from-amber-600 to-amber-700 
+           hover:from-amber-500 hover:to-amber-600 text-white font-light
+           py-4 px-8 rounded-xl transition-all duration-300
+           border border-amber-500/20 hover:border-amber-400/30;
+  }
+  
+  .text-gold {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-200 to-amber-400;
+  }
+
+
+   .nav-link {
+    @apply relative px-6 py-3 text-sm font-light tracking-wider 
+           text-gray-300 hover:text-white transition-colors;
+  }
+  
+  .nav-link-active {
+    @apply text-amber-300;
+  }
+  
+  .nav-link-active::after {
+    @apply absolute bottom-0 left-1/2 transform -translate-x-1/2 
+           w-1 h-1 bg-amber-400 rounded-full;
+  }
+  
+  .luxury-border {
+    @apply border border-white/10 hover:border-amber-500/30 
+           transition-colors duration-300;
+  }
+  
+  .gold-glow {
+    @apply relative overflow-hidden;
+  }
+  
+  .gold-glow::before {
+    @apply content-[''] absolute inset-0 bg-gradient-to-r 
+           from-amber-500/10 via-transparent to-amber-500/10 
+           opacity-0 hover:opacity-100 transition-opacity duration-300;
+  }
+
+
+  .luxury-card {
+    @apply relative bg-gradient-to-b from-black/60 to-black/80 
+           backdrop-blur-sm border border-white/10 rounded-2xl 
+           overflow-hidden transition-all duration-500;
+  }
+  
+  .luxury-card:hover {
+    @apply border-amber-500/30 scale-[1.02];
+  }
+  
+  .feature-badge {
+    @apply inline-flex items-center space-x-1 bg-gradient-to-r 
+           from-amber-600 to-amber-700 px-3 py-1.5 rounded-full;
+  }
+  
+  .price-tag {
+    @apply relative bg-gradient-to-r from-amber-600 to-amber-700 
+           text-white px-4 py-2 rounded-full;
+  }
+  
+  .price-tag::before {
+    @apply content-[''] absolute inset-0 bg-gradient-to-r 
+           from-amber-600 to-amber-700 rounded-full blur-md opacity-50;
+  }
+  
+  .amenity-tag {
+    @apply text-xs text-amber-300/70 bg-amber-500/10 
+           px-3 py-1.5 rounded-full border border-amber-500/20;
+  }
+  
+  .card-glow {
+    @apply absolute inset-0 bg-gradient-to-br from-amber-500/5 
+           to-amber-600/5 blur-xl opacity-0 transition-opacity duration-500;
+  }
+  
+  .card-glow:hover {
+    @apply opacity-100;
+  }
+
+  .amenity-card {
+    @apply relative bg-gradient-to-b from-white/5 to-white/3 
+           backdrop-blur-sm border border-white/10 rounded-2xl 
+           p-6 transition-all duration-500;
+  }
+  
+  .amenity-card:hover {
+    @apply border-amber-500/30 scale-[1.02];
+  }
+  
+  .exclusive-badge {
+    @apply flex items-center space-x-1 bg-gradient-to-r 
+           from-amber-600 to-amber-700 px-3 py-1.5 rounded-full;
+  }
+  
+  .premium-badge {
+    @apply flex items-center space-x-1 bg-gradient-to-r 
+           from-amber-500/20 to-amber-600/20 border 
+           border-amber-500/30 px-3 py-1.5 rounded-full;
+  }
+  
+  .amenity-icon-wrapper {
+    @apply relative p-4 rounded-xl border border-amber-500/20 
+           bg-amber-500/5;
+  }
+  
+  .amenity-icon-wrapper-exclusive {
+    @apply border-amber-500/30 bg-gradient-to-r from-amber-600/10 
+           to-amber-700/10;
+  }
+  
+  .corner-accent {
+    @apply absolute top-0 right-0 w-16 h-16 overflow-hidden;
+  }
+  
+  .corner-border {
+    @apply absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 
+           border-amber-500/30 rounded-tr-2xl;
+  }
+
+  .footer-link {
+    @apply group flex items-center text-gray-400 hover:text-amber-300 
+           font-light transition-colors;
+  }
+  
+  .footer-link-chevron {
+    @apply h-3 w-3 mr-2 opacity-0 group-hover:opacity-100 
+           transform -translate-x-2 group-hover:translate-x-0 
+           transition-all;
+  }
+  
+  .city-link {
+    @apply group cursor-pointer;
+  }
+  
+  .city-link-underline {
+    @apply w-0 h-px bg-gradient-to-r from-amber-500 to-transparent 
+           group-hover:w-full transition-all duration-300 mt-2;
+  }
+  
+  .contact-item {
+    @apply group flex items-start space-x-3;
+  }
+  
+  .contact-icon-wrapper {
+    @apply relative mt-1;
+  }
+  
+  .contact-icon-glow {
+    @apply absolute inset-0 bg-amber-500/10 rounded-full blur;
+  }
+  
+  .social-icon {
+    @apply group p-2 border border-white/10 rounded-lg 
+           hover:border-amber-500/30 transition-colors;
+  }
+  
+  .social-icon-inner {
+    @apply text-gray-400 group-hover:text-amber-300 transition-colors;
+  }
+  
+  .newsletter-input {
+    @apply w-full bg-white/5 border border-white/10 rounded-lg 
+           px-4 py-3 text-white placeholder-gray-500 
+           focus:outline-none focus:border-amber-500/30 transition-colors;
+  }
+  
+  .newsletter-button {
+    @apply absolute right-2 top-1/2 transform -translate-y-1/2 
+           px-4 py-1.5 bg-gradient-to-r from-amber-600/20 to-amber-700/20 
+           border border-amber-500/30 rounded text-xs text-amber-300 
+           hover:border-amber-400/50 transition-colors;
+  }
+
+  .detail-section {
+    @apply bg-gradient-to-b from-white/5 to-white/3 backdrop-blur-sm 
+           border border-white/10 rounded-2xl p-8;
+  }
+  
+  .detail-header {
+    @apply text-2xl font-light text-white mb-6 flex items-center;
+  }
+  
+  .detail-header-line {
+    @apply w-12 h-px bg-gradient-to-r from-amber-500 to-transparent;
+  }
+  
+  .booking-card {
+    @apply bg-gradient-to-b from-white/5 to-white/3 backdrop-blur-xl 
+           border border-white/10 rounded-2xl p-6 shadow-2xl;
+  }
+  
+  .stat-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 
+           rounded-xl p-4;
+  }
+  
+  .feature-item {
+    @apply group relative overflow-hidden;
+  }
+  
+  .feature-item-glow {
+    @apply absolute inset-0 bg-gradient-to-r from-amber-600/10 
+           via-amber-500/5 to-transparent opacity-0 
+           group-hover:opacity-100 transition-opacity;
+  }
+  
+  .feature-item-content {
+    @apply relative flex items-center space-x-3 p-4 rounded-xl 
+           border border-white/5 group-hover:border-amber-500/30 
+           transition-colors;
+  }
+  
+  .amenity-item {
+    @apply flex items-center space-x-3 p-3 rounded-lg bg-black/30 
+           border border-white/5 hover:border-amber-500/20 
+           transition-colors;
+  }
+  
+  .reserve-button-glow {
+    @apply absolute inset-0 bg-gradient-to-r from-amber-500/0 
+           via-amber-400/20 to-amber-500/0 translate-x-[-100%] 
+           group-hover:translate-x-[100%] transition-transform 
+           duration-1000;
+  }
+  
+  .thumbnail-button {
+    @apply flex-shrink-0 relative overflow-hidden rounded-xl 
+           border-2 transition-all;
+  }
+  
+  .thumbnail-selected {
+    @apply border-amber-500 scale-105;
+  }
+  
+  .thumbnail-unselected {
+    @apply border-white/10 hover:border-amber-500/50;
+  }
+
+   .filter-section {
+    @apply bg-gradient-to-b from-white/5 to-white/3 backdrop-blur-sm 
+           border border-white/10 rounded-2xl p-6;
+  }
+  
+  .filter-button {
+    @apply flex items-center space-x-2 px-4 py-2 border border-white/10 
+           rounded-lg hover:border-amber-500/30 transition-colors;
+  }
+  
+  .filter-option {
+    @apply w-full flex items-center justify-between p-3 rounded-lg 
+           border transition-all;
+  }
+  
+  .filter-option-selected {
+    @apply border-amber-500/30 bg-amber-500/10 text-amber-300;
+  }
+  
+  .filter-option-unselected {
+    @apply border-white/5 hover:border-amber-500/20 hover:bg-white/5 
+           text-gray-400;
+  }
+  
+  .active-filter-tag {
+    @apply flex items-center space-x-1 px-3 py-1.5 bg-amber-500/10 
+           border border-amber-500/30 rounded-full;
+  }
+  
+  .price-slider {
+    @apply w-full h-1 bg-gray-800 rounded-lg appearance-none;
+  }
+  
+  .price-slider::-webkit-slider-thumb {
+    @apply appearance-none h-4 w-4 rounded-full bg-gradient-to-r 
+           from-amber-500 to-amber-600 cursor-pointer;
+  }
+  
+  .price-slider::-moz-range-thumb {
+    @apply h-4 w-4 rounded-full border-0 bg-gradient-to-r 
+           from-amber-500 to-amber-600 cursor-pointer;
+  }
+  
+  .view-toggle {
+    @apply flex border border-white/10 rounded-lg p-1;
+  }
+  
+  .view-button {
+    @apply p-2 rounded transition-all;
+  }
+  
+  .view-button-active {
+    @apply bg-amber-500/10 border border-amber-500/30;
+  }
+  
+  .view-button-inactive {
+    @apply hover:bg-white/5;
+  }
+  
+  .no-results-card {
+    @apply relative p-6 border border-white/10 rounded-2xl 
+           bg-black/40 backdrop-blur-sm;
+  }
+  
+  .no-results-glow {
+    @apply absolute inset-0 bg-gradient-to-r from-amber-500/10 
+           to-transparent rounded-full blur-2xl;
+  }
+  
+  .load-more-button {
+    @apply group relative px-8 py-3 border border-white/10 rounded-xl 
+           hover:border-amber-500/30 transition-colors;
+  }
+  
+  .load-more-glow {
+    @apply absolute inset-0 bg-gradient-to-r from-amber-600/0 
+           via-amber-500/5 to-amber-600/0 translate-x-[-100%] 
+           group-hover:translate-x-[100%] transition-transform 
+           duration-1000;
+  }
+
+  .section-padding {
+    @apply py-24 overflow-hidden;
+  }
+  
+  .section-bg-dark {
+    @apply absolute inset-0 bg-gradient-to-b from-black via-black to-gray-900;
+  }
+  
+  .section-header {
+    @apply text-center mb-16;
+  }
+  
+  .section-header-line {
+    @apply inline-flex items-center space-x-3 mb-6;
+  }
+  
+  .section-header-line-divider {
+    @apply w-16 h-px bg-gradient-to-r from-transparent via-amber-500 to-transparent;
+  }
+  
+  .section-title {
+    @apply text-5xl md:text-6xl font-light text-white mb-6 leading-tight;
+  }
+  
+  .section-subtitle {
+    @apply text-xl text-gray-400 max-w-3xl mx-auto font-light leading-relaxed;
+  }
+  
+  .stats-card {
+    @apply relative bg-gradient-to-b from-white/5 to-white/3 backdrop-blur-sm 
+           border border-white/10 rounded-2xl p-6 text-center transition-all 
+           duration-500 group-hover:border-amber-500/30 group-hover:scale-[1.02];
+  }
+  
+  .stats-card-glow {
+    @apply absolute inset-0 bg-gradient-to-br from-amber-500/5 
+           via-transparent to-transparent opacity-0 group-hover:opacity-100 
+           blur-xl transition-opacity duration-500;
+  }
+  
+  .stats-icon-wrapper {
+    @apply inline-flex items-center justify-center w-16 h-16 mx-auto mb-4;
+  }
+  
+  .stats-icon-glow {
+    @apply absolute inset-0 bg-gradient-to-r from-amber-600/20 
+           to-amber-700/20 rounded-full blur-md;
+  }
+  
+  .stats-icon {
+    @apply relative p-4 rounded-full border border-amber-500/20 
+           bg-amber-500/5 text-amber-400;
+  }
+  
+  .premium-card {
+    @apply relative bg-gradient-to-b from-white/5 to-white/3 
+           backdrop-blur-sm border border-white/10 rounded-2xl 
+           overflow-hidden transition-all duration-500 
+           group-hover:border-amber-500/30;
+  }
+  
+  .premium-card-glow {
+    @apply absolute inset-0 bg-gradient-to-br from-amber-600/10 
+           to-amber-700/10 opacity-0 group-hover:opacity-100 
+           blur-2xl transition-opacity duration-500;
+  }
+  
+  .cta-section {
+    @apply relative py-24 overflow-hidden;
+  }
+  
+  .cta-bg {
+    @apply absolute inset-0 bg-gradient-to-r from-amber-600/10 
+           via-amber-500/5 to-amber-600/10;
+  }
+  
+  .cta-trust-indicators {
+    @apply flex flex-wrap items-center justify-center gap-6 
+           text-sm text-gray-500;
+  }
+  
+  .trust-indicator {
+    @apply flex items-center space-x-2;
+  }
+  
+  .trust-divider {
+    @apply w-px h-4 bg-gray-700;
+  }
+
+
+
+
+
+
 }
